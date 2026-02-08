@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>位置记录</h1>
+  <div id="locationList"></div>
+
+  <script>
+    async function loadLocations() {
+      // 调用后端函数获取数据（需额外编写get-locations.js函数）
+      const response = await fetch('/.netlify/functions/get-locations');
+      const data = await response.json();
+      
+      const list = document.getElementById('locationList');
+      data.forEach(item => {
+        list.innerHTML += `
+          <div>
+            <p>时间: ${item.data.timestamp}</p>
+            <p>坐标: ${item.data.latitude}, ${item.data.longitude}</p>
+            <p>精度: ${item.data.accuracy}米</p>
+          </div>
+          <hr>
+        `;
+      });
+    }
+    loadLocations();
+  </script>
+</body>
+</html>
+
